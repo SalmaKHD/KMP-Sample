@@ -7,9 +7,20 @@ plugins {
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
     alias(libs.plugins.kotlinSerialization)
+    alias(libs.plugins.kmpNativeCoroutines)
 }
 
 kotlin {
+    // ...
+    sourceSets {
+        all {
+            languageSettings {
+                optIn("kotlin.experimental.ExperimentalObjCName")
+            }
+        }
+        // ...
+    }
+
     listOf(
         iosArm64(),
         iosSimulatorArm64()

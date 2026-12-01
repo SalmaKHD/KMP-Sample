@@ -1,5 +1,6 @@
 package com.sadadpsp.myporject
 
+import com.rickclephas.kmp.nativecoroutines.NativeCoroutines
 import com.sadadpsp.myporject.rocket.RocketComponent
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
@@ -13,6 +14,8 @@ class Greeting {
     // Stores the last successful launch date
     private val rocketComponent = RocketComponent()
     // Builds and asynchronously emits greeting strings one by one
+
+    @NativeCoroutines
     fun greet(): Flow<String> = flow {
         emit(if (Random.nextBoolean()) "Hi!" else "Hello!")
         delay(1.seconds)

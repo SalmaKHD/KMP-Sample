@@ -27,9 +27,16 @@ extension ContentView {
         // emitted by the ViewModel's flow
         @Published var greetings: [String] = []
 
-        func startObserving() {
-            // The implementation depends
-            // on the chosen iOS coroutine library (see below)
+        func startObserving() async {
+            do {
+                // Consumes the flow emitted by Greeting().greet() from Kotlin
+                let sequence = asyncSequence(for: Greeting().greet())
+                for try await phrase in sequence {
+                    self.greetings.append(phrase)
+                }
+            } catch {
+                print("Failed with error: \(error)")
+            }
         }
     }
 }
