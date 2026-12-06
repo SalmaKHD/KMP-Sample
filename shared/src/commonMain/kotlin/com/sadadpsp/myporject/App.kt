@@ -1,5 +1,6 @@
 package com.sadadpsp.myporject
 
+import androidx.compose.foundation.Image
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import androidx.compose.material3.HorizontalDivider
@@ -10,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeContentPadding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -32,6 +34,7 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.format
 import kotlinx.datetime.format.char
 import kotlinx.datetime.toLocalDateTime
+import org.jetbrains.compose.resources.painterResource
 import kotlin.time.Clock
 
 // Simplified representation of time zones for this example
@@ -104,9 +107,6 @@ fun TimeZoneComponent(countries: List<Country> = defaultCountries()) {
         var showCountries by remember { mutableStateOf(false) }
         var timeAtLocation by remember { mutableStateOf("No location selected") }
 
-
-        // Composables receive .padding() modifiers to add some space
-        // between controls and around them
         Column(
             modifier = Modifier
                 .padding(20.dp)
@@ -121,15 +121,23 @@ fun TimeZoneComponent(countries: List<Country> = defaultCountries()) {
             )
             Row(modifier = Modifier.padding(start = 20.dp, top = 10.dp)) {
                 DropdownMenu(
-                    // Uses a remembered value to control
-                    // the visibility of the dropdown menu
                     expanded = showCountries,
                     onDismissRequest = { showCountries = false }
                 ) {
-                    // Creates a dropdown menu item for each country
-                    countries.forEach { (name, zone) ->
+                    countries.forEach { (name, zone, image) ->
+                        // Each country is displayed in a 'DropdownMenuItem'
+                        // as a flag ('Image()') and a name ('Text()')
                         DropdownMenuItem(
-                            text = { Text(name) },
+                            text = { Row(verticalAlignment = Alignment.CenterVertically) {
+                                Image(
+                                    // 'painterResource()' supplies the Painter object
+                                    // required by 'Image()'
+                                    painterResource(image),
+                                    modifier = Modifier.size(50.dp).padding(end = 10.dp),
+                                    contentDescription = "$name flag"
+                                )
+                                Text(name)
+                            } },
                             onClick = {
                                 timeAtLocation = currentTimeAt(name, zone)
                                 showCountries = false
