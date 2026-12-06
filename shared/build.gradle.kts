@@ -115,3 +115,13 @@ kotlin {
 dependencies {
     androidRuntimeClasspath(libs.compose.uiTooling)
 }
+
+sqldelight {
+    databases {
+        create("AppDatabase") {
+            // package name for generated kotlin sources
+            packageName.set("com.sadadpsp.myporject.cache")
+        }
+    }
+}
+
