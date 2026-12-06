@@ -22,7 +22,7 @@ import com.sadadpsp.myporject.rocket.MainViewModel
 
 @Composable
 @Preview
-fun App(mainViewModel: MainViewModel = viewModel()) {
+fun App() {
     TimeZoneComponent()
 }
 
@@ -64,6 +64,8 @@ fun TimeZoneComponent() {
                 .fillMaxSize(),
         ) {
             // Declares a Text() that observes the timeAtLocation state
+            Text(timeAtLocation)
+            Text(timeAtLocation)
             Text(timeAtLocation)
             // Declares a Button() that also observes the timeAtLocation state
             // but shows a hardcoded time for now
