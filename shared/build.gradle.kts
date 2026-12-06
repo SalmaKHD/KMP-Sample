@@ -96,6 +96,10 @@ kotlin {
         jsMain.dependencies {
             implementation(libs.wrappers.browser)
         }
+//        makes available to both wasm and js
+        webMain.dependencies {
+            implementation(npm("@js-joda/timezone", "^2.25.2"))
+        }
         getByName("androidDeviceTest").dependencies {
             implementation(libs.androidx.testRunner)
         }
