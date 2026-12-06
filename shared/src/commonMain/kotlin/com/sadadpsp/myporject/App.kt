@@ -2,23 +2,71 @@ package com.sadadpsp.myporject
 
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeContentPadding
 import androidx.compose.material3.Button
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.sadadpsp.myporject.rocket.MainViewModel
+import kotlinx.datetime.LocalTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.format
+import kotlinx.datetime.format.char
+import kotlinx.datetime.toLocalDateTime
+import kotlin.time.Clock
+
+// Simplified representation of time zones for this example
+data class Country(val name: String, val zone: TimeZone)
+
+// Hard-codes the list of supported countries
+// with specific associated time zones
+fun defaultCountries() = listOf(
+    Country("Japan", TimeZone.of("Asia/Tokyo")),
+    Country("France", TimeZone.of("Europe/Paris")),
+    Country("Mexico", TimeZone.of("America/Mexico_City")),
+    Country("Indonesia", TimeZone.of("Asia/Jakarta")),
+    Country("Egypt", TimeZone.of("Africa/Cairo")),
+)
+
+// Takes a TimeZone parameter to calculate time
+fun currentTimeAt(location: String, zone: TimeZone): String {
+    // Describes the time format: hours, minutes, and seconds,
+    // each zero-padded to two digits and separated by colons
+    val timeFormat = LocalTime.Format {
+        hour()
+        char(':')
+        minute()
+        char(':')
+        second()
+    }
+
+    val time = Clock.System.now()
+    val localTime = time.toLocalDateTime(zone).time
+
+    return "The time in $location is ${localTime.format(timeFormat)}"
+}
+
+
+
 
 @Composable
 @Preview
@@ -48,29 +96,52 @@ fun GreetingComponent(mainViewModel: MainViewModel) {
     }
 }
 
+// Now requires a list of countries to display in the dropdown menu
 @Composable
 @Preview
-fun TimeZoneComponent() {
+fun TimeZoneComponent(countries: List<Country> = defaultCountries()) {
     MaterialTheme {
+        var showCountries by remember { mutableStateOf(false) }
         var timeAtLocation by remember { mutableStateOf("No location selected") }
 
-        // Declares the UI as a column that holds
-        // a text label above a button
+
+        // Composables receive .padding() modifiers to add some space
+        // between controls and around them
         Column(
-            // Basic layout improvements that make sure that the Column()
-            // fills all available space without overlapping the system bars
             modifier = Modifier
+                .padding(20.dp)
                 .safeContentPadding()
                 .fillMaxSize(),
         ) {
-            // Declares a Text() that observes the timeAtLocation state
-            Text(timeAtLocation)
-            Text(timeAtLocation)
-            Text(timeAtLocation)
-            // Declares a Button() that also observes the timeAtLocation state
-            // but shows a hardcoded time for now
-            Button(onClick = { timeAtLocation = "13:30" }) {
-                Text("Show Time At Location")
+            Text(
+                timeAtLocation,
+                style = TextStyle(fontSize = 20.sp),
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth().align(Alignment.CenterHorizontally),
+            )
+            Row(modifier = Modifier.padding(start = 20.dp, top = 10.dp)) {
+                DropdownMenu(
+                    // Uses a remembered value to control
+                    // the visibility of the dropdown menu
+                    expanded = showCountries,
+                    onDismissRequest = { showCountries = false }
+                ) {
+                    // Creates a dropdown menu item for each country
+                    countries.forEach { (name, zone) ->
+                        DropdownMenuItem(
+                            text = { Text(name) },
+                            onClick = {
+                                timeAtLocation = currentTimeAt(name, zone)
+                                showCountries = false
+                            }
+                        )
+                    }
+                }
+            }
+
+            Button(modifier = Modifier.padding(start = 20.dp, top = 10.dp),
+                onClick = { showCountries = !showCountries }) {
+                Text("Select Location")
             }
         }
     }
