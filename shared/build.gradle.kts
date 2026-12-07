@@ -120,8 +120,7 @@ sqldelight {
     databases {
         create("AppDatabase") {
             // package name for generated kotlin sources
-            packageName.set("com.sadadpsp.myporject.cache")
+            packageName.set("com.sadadpsp.myporject.spacetutorial.cache")
         }
     }
 }
-
