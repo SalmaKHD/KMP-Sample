@@ -217,6 +217,11 @@ val surfaceContainerDarkHighContrast = Color(0xFF3C2D29)
 val surfaceContainerHighDarkHighContrast = Color(0xFF473834)
 val surfaceContainerHighestDarkHighContrast = Color(0xFF53433F)
 
+val app_theme_successful = Color(0xff4BB543)
+val app_theme_unsuccessful = Color(0xffFC100D)
+
+val seed = Color(0xFF5E5E5E)
+
 
 
 
