@@ -1,7 +1,7 @@
-package com.sadadpsp.myporject
+package com.sadadpsp.myporject.rocket
 
 import com.rickclephas.kmp.nativecoroutines.NativeCoroutines
-import com.sadadpsp.myporject.rocket.RocketComponent
+import com.sadadpsp.myporject.getPlatform
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
