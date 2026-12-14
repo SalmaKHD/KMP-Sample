@@ -9,6 +9,9 @@ plugins {
     alias(libs.plugins.kotlinSerialization)
     alias(libs.plugins.kmpNativeCoroutines)
     alias(libs.plugins.sqldelight)
+
+    alias(libs.plugins.ksp)
+    alias(libs.plugins.androidx.room3)
 }
 
 kotlin {
@@ -69,6 +72,7 @@ kotlin {
             implementation(libs.koin.androidx.compose)
 //            db
             implementation(libs.sqldelight.android.driver)
+            implementation(libs.androidx.room3.sqlite.wrapper)
         }
         iosMain.dependencies {
             implementation(libs.ktor.client.darwin)
@@ -97,6 +101,9 @@ kotlin {
             implementation(libs.ktor.serialization.kotlinx.json)
             implementation(libs.sqldelight.runtime)
             implementation(libs.koin.core)
+
+            implementation(libs.androidx.room3.runtime)
+            implementation(libs.androidx.sqlite.bundled)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
@@ -116,6 +123,11 @@ kotlin {
 
 dependencies {
     androidRuntimeClasspath(libs.compose.uiTooling)
+    add("kspAndroid", libs.androidx.room3.compiler)
+    add("kspIosSimulatorArm64", libs.androidx.room3.compiler)
+    add("kspIosX64", libs.androidx.room3.compiler)
+    add("kspIosArm64", libs.androidx.room3.compiler)
+    // Add any other platform target you use in your project, for example kspDesktop
 }
 
 sqldelight {
@@ -125,4 +137,8 @@ sqldelight {
             packageName.set("com.sadadpsp.myporject.spacetutorial.cache")
         }
     }
+}
+
+room {
+    schemaDirectory("$projectDir/schemas")
 }
