@@ -14,6 +14,11 @@ plugins {
     alias(libs.plugins.androidx.room3)
 }
 
+room3 {
+    schemaDirectory("$projectDir/schemas")
+}
+
+
 kotlin {
     // ...
     sourceSets {
@@ -125,7 +130,7 @@ dependencies {
     androidRuntimeClasspath(libs.compose.uiTooling)
     add("kspAndroid", libs.androidx.room3.compiler)
     add("kspIosSimulatorArm64", libs.androidx.room3.compiler)
-    add("kspIosX64", libs.androidx.room3.compiler)
+//    add("kspIosX64", libs.androidx.room3.compiler)
     add("kspIosArm64", libs.androidx.room3.compiler)
     // Add any other platform target you use in your project, for example kspDesktop
 }
@@ -139,6 +144,3 @@ sqldelight {
     }
 }
 
-room {
-    schemaDirectory("$projectDir/schemas")
-}
