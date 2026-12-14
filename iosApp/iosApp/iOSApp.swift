@@ -2,9 +2,13 @@ import SwiftUI
 
 @main
 struct iOSApp: App {
+    init() {
+        KoinHelperKt.doInitKoin()
+    }
+
     var body: some Scene {
         WindowGroup {
-            ContentView(viewModel: ContentView.ViewModel())
+            ContentView(viewModel: .init())
         }
     }
 }
