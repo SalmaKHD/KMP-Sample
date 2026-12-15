@@ -4,8 +4,8 @@ import androidx.room3.ConstructedBy
 import androidx.room3.Database
 import androidx.room3.RoomDatabase
 import androidx.room3.RoomDatabaseConstructor
-import com.sadadpsp.myporject.todo.TodoDao
-import com.sadadpsp.myporject.todo.TodoEntity
+import com.sadadpsp.myporject.tododata.TodoDao
+import com.sadadpsp.myporject.tododata.TodoEntity
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 
 // shared/src/commonMain/kotlin/Database.kt

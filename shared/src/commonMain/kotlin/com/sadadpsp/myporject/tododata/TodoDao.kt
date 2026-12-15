@@ -1,4 +1,4 @@
-package com.sadadpsp.myporject.todo
+package com.sadadpsp.myporject.tododata
 
 import androidx.room3.Dao
 import androidx.room3.Insert
