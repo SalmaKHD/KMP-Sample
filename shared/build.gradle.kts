@@ -78,10 +78,12 @@ kotlin {
 //            db
             implementation(libs.sqldelight.android.driver)
             implementation(libs.androidx.room3.sqlite.wrapper)
+            implementation(libs.androidx.sqlite.bundled)
         }
         iosMain.dependencies {
             implementation(libs.ktor.client.darwin)
             implementation(libs.sqldelight.native.driver)
+            implementation(libs.androidx.sqlite.bundled)
         }
         commonMain.dependencies {
             implementation(libs.compose.runtime)
@@ -108,7 +110,6 @@ kotlin {
             implementation(libs.koin.core)
 
             implementation(libs.androidx.room3.runtime)
-            implementation(libs.androidx.sqlite.bundled)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
