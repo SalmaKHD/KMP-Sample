@@ -1,6 +1,6 @@
 package com.sadadpsp.myporject.todopresentation
 
-import com.sadadpsp.myporject.tododomain.TodoModel
+import com.sadadpsp.myporject.tododomain.model.TodoModel
 
 data class TodoUiState(
     val todos: List<TodoModel> = emptyList(),

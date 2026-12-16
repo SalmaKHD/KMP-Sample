@@ -1,6 +1,6 @@
 package com.sadadpsp.myporject.tododata
 
-import com.sadadpsp.myporject.tododomain.TodoModel
+import com.sadadpsp.myporject.tododomain.model.TodoModel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
