@@ -2,6 +2,7 @@ package com.sadadpsp.myporject
 
 import android.app.Application
 import com.sadadpsp.myporject.di.daoModule
+import com.sadadpsp.myporject.di.domainModule
 import com.sadadpsp.myporject.di.platformDatabaseModule
 import com.sadadpsp.myporject.di.repositoryModule
 import com.sadadpsp.myporject.di.viewModelModule
@@ -20,7 +21,8 @@ class MainApplication : Application() {
                 platformDatabaseModule,
                 daoModule,
                 viewModelModule,
-                repositoryModule
+                repositoryModule,
+                domainModule
             )
         }
     }

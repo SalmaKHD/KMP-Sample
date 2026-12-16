@@ -1,4 +1,4 @@
-package com.sadadpsp.myporject.tododomain
+package com.sadadpsp.myporject.tododomain.model
 
 data class TodoModel(
     val title: String,
