@@ -16,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.compose.AppTheme
+import com.sadadpsp.myporject.navigation.AppNavigation
 import com.sadadpsp.myporject.rocket.RocketLaunchViewModel
 import com.sadadpsp.myporject.spacetutorial.entity.RocketLaunch
 import com.sadadpsp.myporject.spacetutorial.theme.app_theme_successful
@@ -27,75 +28,76 @@ import org.koin.androidx.compose.koinViewModel
 @Composable
 @Preview
 fun App() {
-    val viewModel = koinViewModel<RocketLaunchViewModel>()
-    val state by remember { viewModel.state }
-    val coroutineScope = rememberCoroutineScope()
-    var isRefreshing by remember { mutableStateOf(false) }
-    val pullToRefreshState = rememberPullToRefreshState()
-
-    AppTheme {
-        Scaffold(
-            topBar = {
-                TopAppBar(
-                    title = {
-                        Text(
-                            "Space Launches",
-                            style = MaterialTheme.typography.headlineLarge
-                        )
-                    }
-                )
-            }
-        ) { padding ->
-            PullToRefreshBox(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(padding),
-                state = pullToRefreshState,
-                isRefreshing = isRefreshing,
-                onRefresh = {
-                    isRefreshing = true
-                    coroutineScope.launch {
-                        viewModel.loadLaunches()
-                        isRefreshing = false
-                    }
-                }
-            ) {
-                if (state.isLoading && !isRefreshing) {
-                    Column(
-                        verticalArrangement = Arrangement.Center,
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        modifier = Modifier.fillMaxSize()
-                    ) {
-                        Text("Loading...", style = MaterialTheme.typography.bodyLarge)
-                    }
-                } else {
-                    LazyColumn {
-                        items(state.launches) { launch: RocketLaunch ->
-                            Column(
-                                verticalArrangement = Arrangement.spacedBy(8.dp),
-                                modifier = Modifier.padding(16.dp)
-                            ) {
-                                Text(
-                                    text = launch.missionName,
-                                    style = MaterialTheme.typography.headlineSmall
-                                )
-                                Text(
-                                    text = if (launch.status.id == 3) "Successful" else "Unsuccessful",
-                                    color = if (launch.status.id == 3) app_theme_successful else app_theme_unsuccessful
-                                )
-                                Text(
-                                    text = "Launch year: ${launch.launchYear}"
-                                )
-                                val details = launch.status.description
-                                if (details.isNotBlank()) {
-                                    Text(details)
-                                }
-                            }
-                            HorizontalDivider()
-                        }
-                    }
-                }
-            }
-        }
-    }
+    AppNavigation()
+//    val viewModel = koinViewModel<RocketLaunchViewModel>()
+//    val state by remember { viewModel.state }
+//    val coroutineScope = rememberCoroutineScope()
+//    var isRefreshing by remember { mutableStateOf(false) }
+//    val pullToRefreshState = rememberPullToRefreshState()
+//
+//    AppTheme {
+//        Scaffold(
+//            topBar = {
+//                TopAppBar(
+//                    title = {
+//                        Text(
+//                            "Space Launches",
+//                            style = MaterialTheme.typography.headlineLarge
+//                        )
+//                    }
+//                )
+//            }
+//        ) { padding ->
+//            PullToRefreshBox(
+//                modifier = Modifier
+//                    .fillMaxSize()
+//                    .padding(padding),
+//                state = pullToRefreshState,
+//                isRefreshing = isRefreshing,
+//                onRefresh = {
+//                    isRefreshing = true
+//                    coroutineScope.launch {
+//                        viewModel.loadLaunches()
+//                        isRefreshing = false
+//                    }
+//                }
+//            ) {
+//                if (state.isLoading && !isRefreshing) {
+//                    Column(
+//                        verticalArrangement = Arrangement.Center,
+//                        horizontalAlignment = Alignment.CenterHorizontally,
+//                        modifier = Modifier.fillMaxSize()
+//                    ) {
+//                        Text("Loading...", style = MaterialTheme.typography.bodyLarge)
+//                    }
+//                } else {
+//                    LazyColumn {
+//                        items(state.launches) { launch: RocketLaunch ->
+//                            Column(
+//                                verticalArrangement = Arrangement.spacedBy(8.dp),
+//                                modifier = Modifier.padding(16.dp)
+//                            ) {
+//                                Text(
+//                                    text = launch.missionName,
+//                                    style = MaterialTheme.typography.headlineSmall
+//                                )
+//                                Text(
+//                                    text = if (launch.status.id == 3) "Successful" else "Unsuccessful",
+//                                    color = if (launch.status.id == 3) app_theme_successful else app_theme_unsuccessful
+//                                )
+//                                Text(
+//                                    text = "Launch year: ${launch.launchYear}"
+//                                )
+//                                val details = launch.status.description
+//                                if (details.isNotBlank()) {
+//                                    Text(details)
+//                                }
+//                            }
+//                            HorizontalDivider()
+//                        }
+//                    }
+//                }
+//            }
+//        }
+//    }
 }

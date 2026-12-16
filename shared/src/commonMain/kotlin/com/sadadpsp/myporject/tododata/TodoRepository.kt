@@ -14,10 +14,10 @@ class TodoRepository(
         ))
     }
 
-    suspend fun getAllTasksAsFlow(): Flow<List<TodoEntity>> {
+    fun getAllTasksAsFlow(): Flow<List<TodoModel>> {
         return todoDao.getAllAsFlow().map {
             it.map {
-                TodoEntity(
+                TodoModel(
                     title = it.title,
                     content = it.content
                 )
